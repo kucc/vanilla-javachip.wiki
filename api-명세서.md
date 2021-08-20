@@ -14,7 +14,8 @@ Host: localhost:8080
   "name" : "홍길동",
   "email" : "test@korea.ac.kr",
   "password" : "1234",
-  "comment" : "안녕하세요. 꿈꾸는개발자 홍길동입니다."
+  "comment" : "안녕하세요. 꿈꾸는개발자 홍길동입니다.",
+  "link" : "https://github.com/kucc/vanilla-javachip"
 }
 ```
 |Path|Type|Description|
@@ -23,6 +24,7 @@ Host: localhost:8080
 |email|String|아이디|
 |password|String|비밀번호|
 |comment|String|자기소개|
+|link|Sring|깃헙링크|
 
 
 #### HTTP response
@@ -35,7 +37,8 @@ Content-Type: application/json
   "name" : "홍길동",
   "email" : "test@korea.ac.kr",
   "password" : "1234",
-  "comment" : "안녕하세요. 꿈꾸는개발자 홍길동입니다."
+  "comment" : "안녕하세요. 꿈꾸는개발자 홍길동입니다.",
+  "link" : "https://github.com/kucc/vanilla-javachip"
 }
 ```
 
@@ -125,7 +128,8 @@ Content-Type: application/json
   "id" : 1,
   "name": : "홍길동",
   "email" : "test@korea.ac.kr",
-  "comment" : "안녕하세요. 꿈꾸는개발자 홍길동입니다."
+  "comment" : "안녕하세요. 꿈꾸는개발자 홍길동입니다.",
+  "link" : "https://github.com/kucc/vanilla-javachip"
 }
 ```
 
@@ -143,7 +147,8 @@ Host: localhost:8080
   "userId" : 1,
   "name": : "홍길동",
   "email" : "test@korea.ac.kr",
-  "comment" : "안녕하세요. 꿈꿨던 개발자 홍길동입니다."
+  "comment" : "안녕하세요. 꿈꿨던 개발자 홍길동입니다.",
+  "link" : "https://github.com/kucc/vanilla-chocochip"
 }
 ```
 |Path|Type|Description|
@@ -152,6 +157,7 @@ Host: localhost:8080
 |name|String|이름|
 |email|String|아이디|
 |comment|String|자기소개|
+|link|Sring|깃헙링크|
 
 
 #### HTTP response
@@ -163,7 +169,8 @@ Content-Type: application/json
   "id" : 1,
   "name": : "홍길동",
   "email" : "test@korea.ac.kr",
-  "comment" : "안녕하세요. 꿈꿨던 개발자 홍길동입니다."
+  "comment" : "안녕하세요. 꿈꿨던 개발자 홍길동입니다.",
+  "link" : "https://github.com/kucc/vanilla-chocochip"
 }
 ```
 
