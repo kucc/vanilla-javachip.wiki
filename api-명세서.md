@@ -414,17 +414,14 @@ Content-Type: application/json
 {
   "id" : 1,
   "title" : "바닐라 자바스크립트 세션",
-  "leader" : "홍길동",
-  "member" : [
-    { id: 2, name: "홍길순" },
-    { id: 3, name: "홍길자" },
-  ],
+  "leader" : {"id":0, "name":"홍길동", "comment":"안녕하세요. 꿈꿨던 개발자 홍길동입니다."},
   "explain" : "1. 리액트를 이용해 페이지 만드는 법을 배울 예정입니다.\n 2. 간단한 프론트엔드 작업을 구현하고 다른 모듈을 활용할 수 있습니다.\n 3. 프론트엔드 작업이 처음이신 분이 듣기 좋습니다.",
   "goal" : "익숙해지는 것이 우선이라 생각해 리액트에 대한 깊은 이해보다는 가볍게 배운 것을 활용하여 자신만의 페이지를 만들어 내는 것이 목표입니다.",
   "difficulty" : "초급",
   "credit" : 1,
   "progress" : "매주 수 저녁 7시 / 동방 / 가벼운 난이도의 과제가 있을 예정.",
-  "notice" : "해당 시간에 배운 내용을 다음 시간에 활용할 수 있도록 복습이 필요합니다.\n질문은 바로바로 해주시면 좋습니다."
+  "notice" : "해당 시간에 배운 내용을 다음 시간에 활용할 수 있도록 복습이 필요합니다.\n질문은 바로바로 해주시면 좋습니다.",
+  "curriculum" : ["OT","","","","","","",""]
 }
 ```
 
@@ -442,7 +439,6 @@ Content-Type: application/json
 | credit        | Number | 비유 학점   |
 | progress      | String | 세션 진행   |
 | notice        | String | 유의사항    |
-
 
 ### 세션 등록
 
@@ -562,11 +558,7 @@ Content-Type: application/json
 {
   "id" : 1,
   "title" : "바닐라 자바스크립트 스터디",
-  "leader" : "홍길동",
-  "member" : [
-    { id: 2, name: "홍길순" },
-    { id: 3, name: "홍길자" },
-  ],
+  "leader" : {"id":0, "name":"홍길동", "comment":"안녕하세요. 꿈꿨던 개발자 홍길동입니다."},
   "goal" : "익숙해지는 것이 우선이라 생각해 리액트에 대한 깊은 이해보다는 가볍게 배운 것을 활용하여 자신만의 페이지를 만들어 내는 것이 목표입니다.",
   "progress" : "매주 수 저녁 7시 / 동방 / 가벼운 난이도의 과제가 있을 예정.",
   "notice" : "해당 시간에 배운 내용을 다음 시간에 활용할 수 있도록 복습이 필요합니다.\n질문은 바로바로 해주시면 좋습니다."
@@ -584,6 +576,7 @@ Content-Type: application/json
 | goal          | String | 세션 목표   |
 | progress      | String | 세션 진행   |
 | notice        | String | 유의사항    |
+
 ### 스터디 등록
 
 `PUT /api/stuedies/{studyId}/{userId}`
@@ -637,20 +630,54 @@ Content-Type: application/json
 }
 ```
 
-### 스터디 출석 등록
+## Attendance
 
-`PUT /api/stuedies/{studyId}/{userId}/{week}`
+### 전체 출석 조회
 
-| Parameter | Description    |
-| --------- | -------------- |
-| studyId   | 스터디 ID      |
-| userId    | 유저 ID        |
-| week      | 출석 등록 일자 |
+`GET /api/attendance/:category/{classId}`
+
+| Parameter | Description   |
+| --------- | ------------- |
+| classId   | 수업 ID       |
+| category  | 수업 카테고리 |
 
 #### HTTP Request
 
 ```
-PUT /api/stuedies/1/1/3 HTTP/1.1
+GET /api/attendance/stuedies/1/1/3 HTTP/1.1
+Content-Type: application/json
+Accept: application/json
+Host: localhost:8080
+
+```
+
+#### HTTP Response
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  1 : ["출석","출석","출석","출석","","",""],
+  3 : ["결석","출석","지각","출석","","",""],
+  11 : ["출석","지각","출석","결석","","",""],
+}
+```
+
+### 출석 등록
+
+`PUT /api/attendance/:category/{userId}/{classId}/{week}`
+| Parameter | Description |
+| --------- | -------------- |
+| catogory | 수업카테고리 |
+| userId | 유저 ID |
+|classId|수업 ID|
+| week | 출석 등록 일자 |
+
+#### HTTP Request
+
+```
+PUT /api/attendance/stuedies/1/1/3 HTTP/1.1
 Content-Type: application/json
 Accept: application/json
 Host: localhost:8080
