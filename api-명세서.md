@@ -14,7 +14,7 @@ Host: localhost:8080
   "name" : "홍길동",
   "email" : "test@korea.ac.kr",
   "password" : "1234",
-  "comment" : "안녕하세요. 꿈꾸는개발자 홍길동입니다.",
+  "comment" : "안녕하세요. 꿈꾸는개발자 홍길동입니다."
 }
 ```
 |Path|Type|Description|
@@ -31,7 +31,11 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "userId" : 1,
+  "id" : 1,
+  "name" : "홍길동",
+  "email" : "test@korea.ac.kr",
+  "password" : "1234",
+  "comment" : "안녕하세요. 꿈꾸는개발자 홍길동입니다."
 }
 ```
 
@@ -48,7 +52,7 @@ Host: localhost:8080
 
 {
   "email" : "test@korea.ac.kr",
-  "password" : "1234",
+  "password" : "1234"
 }
 ```
 |Path|Type|Description|
@@ -63,9 +67,8 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "userId" : 1,
+  "id" : 1,
   "name" : "홍길동",
-  "email" : "test@korea.ac.kr",
   "token" : "Authorization token"
 }
 ```
@@ -99,13 +102,13 @@ Content-Type: application/json
 
 #### HTTP request
 ``` 
-GET /api/user/{userId}HTTP/1.1
+GET /api/user/{userId} HTTP/1.1
 Content-Type: application/json
 Accept: application/json
 Host: localhost:8080
 
 {
-  "userId" : 1,
+  "userId" : 1
 }
 ```
 |Path|Type|Description|
@@ -119,10 +122,10 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "userId" : 1,
+  "id" : 1,
   "name": : "홍길동",
   "email" : "test@korea.ac.kr",
-  "comment" : "안녕하세요. 꿈꾸는개발자 홍길동입니다.",
+  "comment" : "안녕하세요. 꿈꾸는개발자 홍길동입니다."
 }
 ```
 
@@ -140,7 +143,7 @@ Host: localhost:8080
   "userId" : 1,
   "name": : "홍길동",
   "email" : "test@korea.ac.kr",
-  "comment" : "안녕하세요. 꿈꿨던 개발자 홍길동입니다.",
+  "comment" : "안녕하세요. 꿈꿨던 개발자 홍길동입니다."
 }
 ```
 |Path|Type|Description|
@@ -157,10 +160,10 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "userId" : 1,
+  "id" : 1,
   "name": : "홍길동",
   "email" : "test@korea.ac.kr",
-  "comment" : "안녕하세요. 꿈꿨던 개발자 홍길동입니다.",
+  "comment" : "안녕하세요. 꿈꿨던 개발자 홍길동입니다."
 }
 ```
 
@@ -171,13 +174,13 @@ Content-Type: application/json
 
 #### HTTP request
 ``` 
-POST /api/user/{userId}HTTP/1.1
+POST /api/user/{userId} HTTP/1.1
 Content-Type: application/json
 Accept: application/json
 Host: localhost:8080
 
 {
-  "userId" : 1,
+  "userId" : 1
 }
 ```
 |Path|Type|Description|
@@ -191,8 +194,50 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "message" : "회원정보 삭제 완료",
+  "message" : "회원정보 삭제 완료"
 }
 ```
 
 
+## Main
+### 메인 전체 조회
+``GET /api/main``
+
+#### HTTP request
+```
+GET /api/main HTTP/1.1
+Content-Type: application/json
+Accept: application/json
+Host: localhost:8080
+```
+
+#### HTTP response
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+{
+  "classes" : [ {
+    "id" : 1,
+    "title" : "바닐라 자바스크립트 세션",
+    "leader" : "홍길동",
+    "difficulty" : "초", 
+    "credit" : 1,
+    "category" : "session"
+  }, {
+    "id" : 2,
+    "title" : "바닐라 자바스크립트 스터디",
+    "leader" : "홍길동",
+    "category" : "study"
+  } ]
+}
+```
+
+
+|Path|Type|Description|
+|----|----|-----------|
+|classes[]|Array|메인 전체 목록|
+|classes.id|Number|세션 ID|
+|classes.title|String|세션 제목|
+|classes.leader|String|세션장 이름|
+|classes.difficulty|String|세션 난이도|
+|classes.credit|Number|비유 학점|
