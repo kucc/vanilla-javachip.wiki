@@ -512,7 +512,7 @@ Content-Type: application/json
 }
 ```
 
-## Session
+## Study
 
 ### 스터디 상세 조회
 
