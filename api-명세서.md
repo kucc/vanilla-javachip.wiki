@@ -517,9 +517,9 @@ Host: localhost:8080
 
 {
   attendance: {
-    0:["출석","결석","출석",지각","","","",""],
-    3:["출석","결석","출석",출석","","","",""],
-    4:["결석","출석","출석",지각","","","",""],
+    0:"출석",
+    3:"출석",
+    4:"지각",
   }
 }
 ```
@@ -650,16 +650,16 @@ Content-Type: application/json
 #### HTTP Request
 
 ```
-PUT /api/stuedies/1/1 HTTP/1.1
+PUT /api/stuedies/1/1/3 HTTP/1.1
 Content-Type: application/json
 Accept: application/json
 Host: localhost:8080
 
 {
   attendance: {
-    0:["출석","결석","출석",지각","","","",""],
-    3:["출석","결석","출석",출석","","","",""],
-    4:["결석","출석","출석",지각","","","",""],
+    0:"출석",
+    3:"출석",
+    4:"지각",
   }
 }
 ```
