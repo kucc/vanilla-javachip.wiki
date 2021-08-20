@@ -415,7 +415,10 @@ Content-Type: application/json
   "id" : 1,
   "title" : "바닐라 자바스크립트 세션",
   "leader" : "홍길동",
-  "member" : [],
+  "member" : [
+    { id: 2, name: "홍길순" },
+    { id: 3, name: "홍길자" },
+  ],
   "explain" : "1. 리액트를 이용해 페이지 만드는 법을 배울 예정입니다.\n 2. 간단한 프론트엔드 작업을 구현하고 다른 모듈을 활용할 수 있습니다.\n 3. 프론트엔드 작업이 처음이신 분이 듣기 좋습니다.",
   "goal" : "익숙해지는 것이 우선이라 생각해 리액트에 대한 깊은 이해보다는 가볍게 배운 것을 활용하여 자신만의 페이지를 만들어 내는 것이 목표입니다.",
   "difficulty" : "초급",
@@ -424,6 +427,22 @@ Content-Type: application/json
   "notice" : "해당 시간에 배운 내용을 다음 시간에 활용할 수 있도록 복습이 필요합니다.\n질문은 바로바로 해주시면 좋습니다."
 }
 ```
+
+| Path          | Type   | Description |
+| ------------- | ------ | ----------- |
+| id            | Number | 세션 ID     |
+| title         | String | 세션 제목   |
+| leader        | String | 세션장 이름 |
+| member        | Array  | 세션원 정보 |
+| member[].id   | Number | 세션원 ID   |
+| member[].name | String | 세션원 이름 |
+| explain       | String | 세션 설명   |
+| goal          | String | 세션 목표   |
+| difficulty    | String | 세션 난이도 |
+| credit        | Number | 비유 학점   |
+| progress      | String | 세션 진행   |
+| notice        | String | 유의사항    |
+
 
 ### 세션 등록
 
@@ -497,7 +516,11 @@ Accept: application/json
 Host: localhost:8080
 
 {
-  ????????
+  attendance: {
+    0:["출석","결석","출석",지각","","","",""],
+    3:["출석","결석","출석",출석","","","",""],
+    4:["결석","출석","출석",지각","","","",""],
+  }
 }
 ```
 
@@ -540,13 +563,27 @@ Content-Type: application/json
   "id" : 1,
   "title" : "바닐라 자바스크립트 스터디",
   "leader" : "홍길동",
-  "member" : [],
+  "member" : [
+    { id: 2, name: "홍길순" },
+    { id: 3, name: "홍길자" },
+  ],
   "goal" : "익숙해지는 것이 우선이라 생각해 리액트에 대한 깊은 이해보다는 가볍게 배운 것을 활용하여 자신만의 페이지를 만들어 내는 것이 목표입니다.",
   "progress" : "매주 수 저녁 7시 / 동방 / 가벼운 난이도의 과제가 있을 예정.",
   "notice" : "해당 시간에 배운 내용을 다음 시간에 활용할 수 있도록 복습이 필요합니다.\n질문은 바로바로 해주시면 좋습니다."
 }
 ```
 
+| Path          | Type   | Description |
+| ------------- | ------ | ----------- |
+| id            | Number | 세션 ID     |
+| title         | String | 세션 제목   |
+| leader        | String | 세션장 이름 |
+| member        | Array  | 세션원 정보 |
+| member[].id   | Number | 세션원 ID   |
+| member[].name | String | 세션원 이름 |
+| goal          | String | 세션 목표   |
+| progress      | String | 세션 진행   |
+| notice        | String | 유의사항    |
 ### 스터디 등록
 
 `PUT /api/stuedies/{studyId}/{userId}`
@@ -619,7 +656,11 @@ Accept: application/json
 Host: localhost:8080
 
 {
-  ????????
+  attendance: {
+    0:["출석","결석","출석",지각","","","",""],
+    3:["출석","결석","출석",출석","","","",""],
+    4:["결석","출석","출석",지각","","","",""],
+  }
 }
 ```
 
